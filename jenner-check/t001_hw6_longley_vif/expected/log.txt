@@ -1,0 +1,53 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Read file longley.txt and store it in dataset macroecon */
+5          Data macroecon;
+6          INPUT GNP_deflator GNP Unemployed Armed_Forces Population Year Employed;
+7          datalines;
+24         ;
+25         run;
+
+NOTE: The data set WORK.MACROECON has 16 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         /* Problem 1-5*/
+27         /*SSR for full model*/
+28         PROC REG data=macroecon;
+29         MODEL Employed= GNP_deflator GNP Unemployed Armed_Forces Population Year/vif;
+30         plot r.*p.;
+31         OUTPUT out=resids1 r=resid p=pred;
+32         run;
+33
+34         /* Check for normality */
+35         PROC UNIVARIATE data=resids1 normal plots;
+NOTE: The data set WORK.RESIDS1 has 16 observations and 9 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36         var resid;
+37         run;
+NOTE: There were 16 observations read from the data set WORK.RESIDS1.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.14 seconds
+      
+
+38
+39         /* Look for correlation between variables by using coefficients */
+40         proc corr data=macroecon;
+41         var GNP_deflator GNP Unemployed Armed_Forces Population Year;
+42         run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         /* Problem 6 */

@@ -1,0 +1,35 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data hw2p1;
+5          input z1-z6;
+6          datalines;
+108        ;
+109        run;
+
+NOTE: The data set WORK.HW2P1 has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111
+112        /* The following code will produce the usual items
+113           used to "identify" an ARMA model for a time series.
+114           This will be done for each of the series z1 to z6.  */
+115
+116        proc arima data=hw2p1;
+117        identify var=z1; /* Problem 1 */
+118        identify var=z2; /* Problem 2 */
+119        identify var=z3; /* Problem 3 */
+120        identify var=z4; /* Problem 4 */
+121        identify var=z5; /* Problem 5 */
+122        identify var=z6; /* Problem 6 */
+123        run;
+NOTE: PROCEDURE ARIMA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

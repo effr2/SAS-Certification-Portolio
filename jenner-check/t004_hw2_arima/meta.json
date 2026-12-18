@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_hw2_arima",
+  "source_file": "STA4853/HW2.sas",
+  "source_blob_sha": "755135ea18b08efd1c396cee3392208684e1dae4",
+  "source_commit": "61e12f818586b7ac8bbba78ad819c84602c1df92",
+  "notes": "HW2.sas problems 1-6: hw2p1_data.txt (100 rows) inlined as datalines in place of the home-directory FILENAME/INFILE; PROC ARIMA step unchanged"
+}

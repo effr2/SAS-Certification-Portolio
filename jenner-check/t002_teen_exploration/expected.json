@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T18:26:43.782593Z",
+  "_captured_run_id": "r_1539a24542d14981a434f904350d236c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TEEN has 77 observations and 9 variables.",
+    "NOTE: The data set WORK.TEENTRANSFORMED has 77 observations and 10 variables.",
+    "NOTE: PROCEDURE SGSCATTER used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

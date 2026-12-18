@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw6_longley_vif",
+  "source_file": "STA4203/HW6.sas",
+  "source_blob_sha": "6633a6269cd7f48d84172d92102bd4a3d6dad08b",
+  "source_commit": "61e12f818586b7ac8bbba78ad819c84602c1df92",
+  "notes": "adapted from HW6.sas: longley.txt rows inlined as datalines in place of the home-directory FILENAME/INFILE; the PROC REG / UNIVARIATE / CORR steps are unchanged"
+}

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T18:26:43.812309Z",
+  "_captured_run_id": "r_b8ca80beb3224f8c8add56eb911f9d86",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.HW2P1 has 100 observations and 6 variables.",
+    "NOTE: PROCEDURE ARIMA used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

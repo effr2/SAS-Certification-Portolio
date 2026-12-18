@@ -1,0 +1,207 @@
+                                                   The Jenner System               18:26 Friday, December 18, 2026     1
+
+                                                   The CORR Procedure
+
+          8  Variables:  Community BirthRate BelowPovLev Crowded  Dependency NoHSDiploma Income   Unemployment
+
+
+                                                   Simple Statistics
+
+                 Variable             N         Mean      Std Dev         Sum     Minimum      Maximum
+
+                 Community           77     39.00000     22.37186        3003     1.00000     77.00000
+                 BirthRate           77     50.06494     28.09782        3855     1.30000    116.90000
+                 BelowPovLev         77     20.29221     11.49699        1562     3.10000     61.40000
+                 Crowded             77      4.91299      3.65734   378.30000     0.20000     17.60000
+                 Dependency          77     35.82987      7.26980        2759    15.50000     50.20000
+                 NoHSDiploma         77     21.59610     12.35500        1663     2.90000     58.70000
+                 Income              77  25106.74026  14952.67230     1933219  8535.00000  87163.00000
+                 Unemployment        77     13.30390      7.03197        1024     4.20000     40.00000
+
+
+                                        Pearson Correlation Coefficients, N = 77
+                                              Prob > |r| under H0: Rho=0
+
+                      Community     BirthRate   BelowPovLev       Crowded    Dependency   NoHSDiploma        Income
+
+     Community          1.00000       0.25016       0.11026       0.03461       0.43210       0.16127      -0.36664
+                                       0.0282        0.3398        0.7651        <.0001        0.1612        0.0010
+
+     BirthRate          0.25016       1.00000       0.66004       0.44840       0.51788       0.53778      -0.64713
+                         0.0282                      <.0001        <.0001        <.0001        <.0001        <.0001
+
+     BelowPovLev        0.11026       0.66004       1.00000       0.32324       0.40135       0.42238      -0.52652
+                         0.3398        <.0001                      0.0041        0.0003        0.0001        <.0001
+
+     Crowded            0.03461       0.44840       0.32324       1.00000       0.24445       0.90527      -0.54520
+                         0.7651        <.0001        0.0041                      0.0321        <.0001        <.0001
+
+     Dependency         0.43210       0.51788       0.40135       0.24445       1.00000       0.42436      -0.75658
+                         <.0001        <.0001        0.0003        0.0321                      0.0001        <.0001
+
+     NoHSDiploma        0.16127       0.53778       0.42238       0.90527       0.42436       1.00000      -0.70735
+                         0.1612        <.0001        0.0001        <.0001        0.0001                      <.0001
+
+     Income            -0.36664      -0.64713      -0.52652      -0.54520      -0.75658      -0.70735       1.00000
+                         0.0010        <.0001        <.0001        <.0001        <.0001        <.0001
+
+     Unemployment       0.33246       0.71301       0.76382       0.14430       0.60500       0.32290      -0.61055
+                         0.0031        <.0001        <.0001        0.2105        <.0001        0.0042        <.0001
+
+
+                                                             Unemployment
+
+                                               Community          0.33246
+                                                                   0.0031
+
+                                               BirthRate          0.71301
+                                                                   <.0001
+
+                                               BelowPovLev        0.76382
+                                                                   <.0001
+
+                                               Crowded            0.14430
+                                                                   0.2105
+
+                                               Dependency         0.60500
+                                                                   <.0001
+
+                                               NoHSDiploma        0.32290
+                                                                   0.0042
+
+                                               Income            -0.61055
+                                                                   <.0001
+
+                                               Unemployment       1.00000
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: BirthRate                                              
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares     Square   F Value    Pr > F
+                           ---------------  --------  --------  ---------  --------  --------
+                           Model                   1     30504      30504     77.56    <.0001
+                           Error                  75     29497  393.29566                    
+                           Corrected Total        76     60001                               
+
+                               Root MSE            19.83168    R-Square            0.5084
+                               Dependent Mean      50.06494    Adj R-Sq            0.5018
+                               Coeff Var           39.61192
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                            Variable            DF   Estimate     Error   t Value  Pr > |t|
+                            ------------  --------  ---------  --------  --------  --------
+                            Intercept            1   12.16201   4.86114      2.50    0.0145
+                            Unemployment         1    2.84901   0.32350      8.81    <.0001
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     3
+
+
+                                                 The TRANSREG Procedure
+                                          Dependent Variable BoxCox(BirthRate)
+
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                        Dependent Variable: TransformedBirthRate                                        
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  2590.62675  2590.62675     73.49    <.0001
+                         Error                  75  2643.91552    35.25221                    
+                         Corrected Total        76  5234.54227                                
+
+                               Root MSE             5.93736    R-Square            0.4949
+                               Dependent Mean      18.14634    Adj R-Sq            0.4882
+                               Coeff Var           32.71931
+
+                                                  Parameter Estimates                      
+
+                                                    Parameter  Standard                    
+                            Variable            DF   Estimate     Error   t Value  Pr > |t|
+                            ------------  --------  ---------  --------  --------  --------
+                            Intercept            1    7.10052   1.45536      4.88    <.0001
+                            Unemployment         1    0.83027   0.09685      8.57    <.0001
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: BirthRate                                              
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares     Square   F Value    Pr > F
+                           ---------------  --------  --------  ---------  --------  --------
+                           Model                   1     30504      30504     77.56    <.0001
+                           Error                  75     29497  393.29566                    
+                           Corrected Total        76     60001                               
+
+                               Root MSE            19.83168    R-Square            0.5084
+                               Dependent Mean      50.06494    Adj R-Sq            0.5018
+                               Coeff Var           39.61192
+
+                                                  Parameter Estimates                                  
+
+                                                                                  95% Confidence Limits
+                                         Parameter  Standard                                           
+                 Variable            DF   Estimate     Error   t Value  Pr > |t|       Lower      Upper
+                 ------------  --------  ---------  --------  --------  --------  ----------  ---------
+                 Intercept            1   12.16201   4.86114      2.50    0.0145     2.47812   21.84589
+                 Unemployment         1    2.84901   0.32350      8.81    <.0001     2.20456    3.49346
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     6
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                                                 
+
+Class           Levels  Values                                                                                          
+------------  --------  ------------------------------------------------------------------------------------------------
+Unemployment        63  4.2 4.5 4.7 5.2 5.5 5.7 6 6.8 6.9 7.3 7.4 7.5 7.7 7.8 7.9 8.1 8.6 8.8 9 9.3 9.6 10.3 10.6 10.7  
+                        10.8 11 11.2 11.5 11.6 11.8 11.9 12.3 12.9 13 13.5 14 14.2 14.5 14.9 16.4 16.6 16.7 17 17.2 17.3
+                        17.4 17.7 17.8 18.3 18.5 18.9 19 20.6 21 21.3 23.2 23.4 24.2 25.2 26.4 26.6 34.7 40             
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                             Dependent Variable: BirthRate
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Unemployment            62      56597.8437        912.8684       3.76     0.0043
+                    Error                   14       3403.1917        243.0851
+                    Corrected Total         76      60001.0353
+
+                                   R-Square: 0.9433  Root MSE: 15.5912  Mean: 50.0649
+
+

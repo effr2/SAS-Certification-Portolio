@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T18:26:43.832007Z",
+  "_captured_run_id": "r_bf2bbc3a6537470c914d96d9a022312f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.WINEREVIEWS has 60 observations and 4 variables.",
+    "NOTE: The data set WORK.WINEREVIEWSB has 60 observations and 4 variables.",
+    "NOTE: PROCEDURE GCHART used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
