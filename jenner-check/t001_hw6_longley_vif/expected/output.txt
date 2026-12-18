@@ -1,0 +1,151 @@
+                                                   The Jenner System               18:26 Friday, December 18, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: Employed                                              
+
+                                         Number of Observations Read        16
+                                         Number of Observations Used        16
+
+                                                  Analysis of Variance                       
+
+                                                       Sum of      Mean
+                           Source                 DF    Squares    Square   F Value    Pr > F
+                           ---------------  --------  ---------  --------  --------  --------
+                           Model                   6  184.17240  30.69540    330.29    <.0001
+                           Error                   9    0.83642   0.09294                    
+                           Corrected Total        15  185.00883                              
+
+                               Root MSE             0.30485    R-Square            0.9955
+                               Dependent Mean      65.31700    Adj R-Sq            0.9925
+                               Coeff Var            0.46673
+
+                                                  Parameter Estimates                              
+
+                                               Parameter   Standard                        Variance
+                     Variable            DF     Estimate      Error   t Value  Pr > |t|   Inflation
+                     ------------  --------  -----------  ---------  --------  --------  ----------
+                     Intercept            1  -3482.25863  890.42038     -3.91    0.0036           0
+                     GNP_deflator         1      0.01506    0.08491      0.18    0.8631   135.53244
+                     GNP                  1     -0.03582    0.03349     -1.07    0.3127  1788.51348
+                     Unemployed           1     -0.02020    0.00488     -4.14    0.0025    33.61889
+                     Armed_Forces         1     -0.01033    0.00214     -4.82    0.0009     3.58893
+                     Population           1     -0.05110    0.22607     -0.23    0.8262   399.15102
+                     Year                 1      1.82915    0.45548      4.02    0.0030   758.98060
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                              Variable:  resid  (Residual)
+
+                                                        Moments
+
+                            N                          16    Sum Weights                 16
+                            Mean               8.4599E-13    Sum Observations    1.3536E-11
+                            Std Deviation      0.23613895    Variance             0.0557616
+                            Skewness           0.46474008    Kurtosis            -0.2988899
+                            Uncorrected SS     0.83642406    Corrected SS        0.83642406
+                            Coeff Variation    2.79127E13    Std Error Mean      0.05903474
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean      0.00000     Std Deviation            0.23614
+                                 Median   -0.02816     Variance                 0.05576
+                                 Mode       .          Range                    0.86551
+                                                       Interquartile Range      0.31661
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  1.43E-11    Pr > |t|    1.0000
+                                    Sign           M        -2    Pr >= |M|   0.4545
+                                    Signed Rank    S        -6    Pr >= |S|   0.7820
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.948602    Pr < W       0.4679
+                              Kolmogorov-Smirnov    D     0.172299    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.080688    Pr > W-Sq    0.1958
+                              Anderson-Darling      A-Sq  0.439823    Pr > A-Sq   >0.2500
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level            Quantile
+
+                                               100% Max        0.4553941
+                                               99%             0.4553941
+                                               95%             0.4553941
+                                               90%             0.3419315
+                                               75% Q3          0.1568136
+                                               50% Median     -0.0281620
+                                               25% Q1         -0.1597995
+                                               10%            -0.2493112
+                                               5%             -0.4101146
+                                               1%             -0.4101146
+                                               0% Min         -0.4101146
+
+
+                                                  Extreme Observations
+ 
+                                     -------Lowest------        ------Highest------
+ 
+                                          Value      Obs             Value      Obs
+
+                                      -0.410115        4         0.0462872        3
+                                      -0.249311        6         0.2673400        1
+                                      -0.206758       16         0.3097146        5
+                                      -0.164049        7         0.3419315       15
+                                      -0.155550       13         0.4553941       10
+
+
+                                                   The Jenner System               18:26 Friday, December 18, 2026     3
+
+                                                   The CORR Procedure
+
+                      6  Variables:  GNP_deflator GNP      Unemployed Armed_Forces Population Year
+
+
+                                                   Simple Statistics
+
+                   Variable             N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                   GNP_deflator        16   101.68125    10.79155        1627    83.00000   116.90000
+                   GNP                 16   387.69844    99.39494        6203   234.28900   554.89400
+                   Unemployed          16   319.33125    93.44642        5109   187.00000   480.60000
+                   Armed_Forces        16   260.66875    69.59196        4171   145.60000   359.40000
+                   Population          16   117.42400     6.95610        1879   107.60800   130.08100
+                   Year                16  1954.50000     4.76095       31272  1947.00000  1962.00000
+
+
+                                        Pearson Correlation Coefficients, N = 16
+                                              Prob > |r| under H0: Rho=0
+
+                          GNP_deflator           GNP    Unemployed  Armed_Forces    Population          Year
+
+            GNP_deflator       1.00000       0.99159       0.62063       0.46474       0.97916       0.99115
+                                              <.0001        0.0103        0.0697        <.0001        <.0001
+
+            GNP                0.99159       1.00000       0.60426       0.44644       0.99109       0.99527
+                                <.0001                      0.0132        0.0830        <.0001        <.0001
+
+            Unemployed         0.62063       0.60426       1.00000      -0.17742       0.68655       0.66826
+                                0.0103        0.0132                      0.5109        0.0033        0.0047
+
+            Armed_Forces       0.46474       0.44644      -0.17742       1.00000       0.36442       0.41725
+                                0.0697        0.0830        0.5109                      0.1652        0.1078
+
+            Population         0.97916       0.99109       0.68655       0.36442       1.00000       0.99395
+                                <.0001        <.0001        0.0033        0.1652                      <.0001
+
+            Year               0.99115       0.99527       0.66826       0.41725       0.99395       1.00000
+                                <.0001        <.0001        0.0047        0.1078        <.0001

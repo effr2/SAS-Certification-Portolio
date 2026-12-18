@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_wine_phase_b",
+  "source_file": "STA3024/FernandezE_ProjectPhaseB.sas",
+  "source_blob_sha": "91ecbb09d96dfa9c4b2c3645d9ff58ac1aa39ae3",
+  "source_commit": "61e12f818586b7ac8bbba78ad819c84602c1df92",
+  "notes": "FernandezE_ProjectPhaseB.sas: 60-review sample of winemag-data_first150k.csv inlined as a DATA step in place of PROC IMPORT; all analysis steps unchanged"
+}

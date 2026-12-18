@@ -1,0 +1,153 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Eric Fernandez Project-Phase B */
+5          /* 60-review sample of winemag-data_first150k.csv, one review per ~1,900 rows */
+6          Data WineReviews;
+7          	infile datalines dsd dlm='|';
+8          	length country $ 20 variety $ 40;
+9          	input country points price variety;
+10         datalines;
+71         ;
+72         Run;
+
+NOTE: The data set WORK.WINEREVIEWS has 60 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         /* Section 2 */
+75
+76         /* 2(a) */
+77         /* Single Categorical Variable: Country of Origin */
+78         Proc gchart data=WineReviews;  /* general bar charting proc */
+79                 pie country/type=percent; /* pie chart */
+80                title 'Countries Percentage' ;
+81         Run;
+82
+83         /* 2(b) */
+84         /* Single Quantitative Variable: Rating Points */
+85         Proc sgplot data=WineReviews;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+86         	histogram points;
+87         	title 'Ratings';
+88         Run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+89         title ;
+90
+91         /* 2(d) */
+92         /* Created a new dataset with other countries that are not France, US,
+93            Spain or Italy merged into one group of countries called Other */
+94         Data WineReviewsB;
+95         	Set WineReviews;
+96         	/* If countries are not Spain, US, Italy or France then change to Other*/
+97         	if Country not in ('Spain' 'US' 'Italy' 'France') then country = 'Other';
+98         Run;
+
+NOTE: There were 60 observations read from the data set WORK.WINEREVIEWS.
+NOTE: The data set WORK.WINEREVIEWSB has 60 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        /* Relationship between Quantitative and Categorial Response:
+101           Quantitative: Rating Points Categorical: Country of Origin*/
+102        Proc sgplot data=WineReviewsB;
+103        	vbox points / /* This is the quantitative variable for the y-axis */
+104        	category = country; /* This is the categorical variable */
+105        	title 'Relationship between Rating and Country of Origin';
+106        Run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+107        title ;
+108
+109        /* 2(e) */
+110        /* Relationship between Quantitative Variables:
+111           Quantitative Variables: x=Points y= Price*/
+112        Proc sgplot data=WineReviews;
+113        	scatter x=Points  y=Price; /* Quantitative Variables */
+114        	title 'Relationship between Ratings and Prices';
+115        Run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+116        title ;
+117        /* Section 3 */
+118
+119        /* 3(a) */
+120        /* Single Categorical Variable: Variety of Wine */
+121        /* Counting varieties using proc freq */
+122        Proc freq data=WineReviewsB;
+123        	tables country; /* count the number of each type of variety */
+124        	title 'Frequency of Country';
+125        Run;
+NOTE: There were 60 observations read from the data set WORK.WINEREVIEWSB.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126        title ;
+127
+128        /* 3(b) */
+129        /* Single Quantitative Variable: Price of Wines */
+130        Proc means data=WineReviews;
+131        	var Price;
+132        	title 'Descriptive analysis of Prices of Wine';
+133        Run;
+NOTE: There were 60 observations read from the data set WORK.WINEREVIEWS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134        title ;
+135
+136        /* 3(d) */
+137        /* Relationship between Price and Variety  */
+138        Proc means data=WineReviews;
+139            var price;
+140        	class Variety;
+141        	title 'Descriptive analysis of Prices of Wine per Variety';
+142        Run;
+NOTE: There were 60 observations read from the data set WORK.WINEREVIEWS.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143        title ;
+144
+145        /* 3(e) */
+146        /* Relationship between points and price */
+147        Proc corr data=WineReviews;
+148        	var points price;
+149        	title 'Relationship between Rating and Price';
+150        Run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151        title ;

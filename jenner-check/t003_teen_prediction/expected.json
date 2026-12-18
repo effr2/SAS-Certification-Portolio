@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-18T18:26:43.797844Z",
+  "_captured_run_id": "r_bfc6bfd8e172411083a7288fdd6805f4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TEEN has 77 observations and 9 variables.",
+    "NOTE: The data set WORK.NEWTEEN has 1 observations and 2 variables.",
+    "NOTE: The data set WORK.TEEN2 has 78 observations and 9 variables.",
+    "NOTE: The data set WORK.TEENNEW has 76 observations and 9 variables.",
+    "NOTE: PROCEDURE REG used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

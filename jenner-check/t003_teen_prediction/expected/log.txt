@@ -1,0 +1,133 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Eric Fernandez Case Study, teen birth rate in Chicago */
+5          Data teen;
+6          infile datalines dsd firstobs=1;
+7          input Community CommunityName :$40. BirthRate BelowPovLev Crowded Dependency NoHSDiploma Income Unemployment;
+8          datalines;
+86         ;
+87         RUN;
+
+NOTE: The data set WORK.TEEN has 77 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         /* 2(h) */
+89         /* Create dataset with Unemployment=1.2 */
+90         DATA NewTeen;
+91         Input BirthRate Unemployment;
+92         datalines;
+94         ;
+95         RUN;
+
+NOTE: The data set WORK.NEWTEEN has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97         /* Create new Data set with old values plus the value created. */
+98         DATA Teen2;
+99         	set NewTeen teen; /* Concatenate Data Sets */
+100        RUN;
+
+NOTE: There were 1 observations read from the data set WORK.NEWTEEN.
+NOTE: There were 77 observations read from the data set WORK.TEEN.
+NOTE: The data set WORK.TEEN2 has 78 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+101
+102        /* Produce both 95% confidence and prediction intervals around the predicted response for x*.  */
+103        PROC REG data=Teen2;
+104        	model BirthRate = Unemployment/cli clm;
+105        	id unemployment;
+106        RUN;
+107
+108        /* 2(i) */
+109        PROC REG data=Teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        	model BirthRate = BelowPovLev Crowded Dependency NoHSDiploma Income Unemployment /VIF; /* VIF checks for multicolinearity */
+111        RUN;
+112        /* Model with no NoHSDiploma due to high VIF*/
+113        PROC REG data=Teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114        	model BirthRate = BelowPovLev Crowded Dependency Income Unemployment /VIF; /* VIF checks for multicolinearity */
+115        RUN;
+116
+117        /* 2(j) */
+118        /* Stepwise method for variable selection. This model does not include NoHSDiploma*/
+119        PROC REG data=Teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+120        	model BirthRate = BelowPovLev Crowded Dependency Income Unemployment/selection=stepwise;
+121        RUN;
+122
+123        /* 2(k), 2(l) and 2(n) */
+124        /* Do a regression using only the variables obtained from the stepwise selection method */
+125        PROC REG data=Teen plots(label)=(CooksD RStudentByLeverage);
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126        	model BirthRate = Crowded Unemployment/r influence;
+127        RUN;
+128
+129        data TeenNew ;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+130         set teen;
+131         if community = 37 then delete;/* remove obs 37*/
+132        RUN;
+
+NOTE: There were 77 observations read from the data set WORK.TEEN.
+NOTE: The data set WORK.TEENNEW has 76 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133
+134        /* fit model with new dataset */
+135        PROC REG data=TeenNew;
+136        	model BirthRate = Crowded Unemployment/r influence;
+137        RUN;
+138
+139        /* 2(m) */
+140        /*Nested F test*/
+141        PROC REG data=Teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+142        	model BirthRate = BelowPovLev Crowded Dependency Income Unemployment;
+143        	test BelowPovLev,Dependency,Income ;
+144        RUN;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

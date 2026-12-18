@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Eric Fernandez Case Study, teen birth rate in Chicago */
+5          Data teen;
+6          infile datalines dsd firstobs=1;
+7          input Community CommunityName :$40. BirthRate BelowPovLev Crowded Dependency NoHSDiploma Income Unemployment;
+8          datalines;
+86         ;
+87         RUN;
+
+NOTE: The data set WORK.TEEN has 77 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         /* 1(b) */
+89         /* Scatter plot for all the variables plotted against each other */
+90         PROC SGSCATTER data=teen;
+91         	matrix BirthRate BelowPovLev Crowded Dependency NoHSDiploma Income Unemployment;
+92         RUN;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.38 seconds
+      cpu time            0.36 seconds
+      
+
+93
+94         /* Output correlation coefficient table */
+95         PROC CORR data=teen;
+96         RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         /* Part 2 MODEL FITTING AND ANALYSIS */
+99         /* 2(a), 2(b), 2(c) and 2(d) */
+100        /* Look at ANOVA test and R-square*/
+101        PROC REG data=teen;
+102        	model BirthRate = Unemployment;
+103        RUN;
+104
+105        /* Perform Box-Cox test to obtain lambda for power transformation */
+106        PROC TRANSREG data=teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107        	model Boxcox(BirthRate)=Identity(Unemployment);
+108        RUN;
+NOTE: PROCEDURE TRANSREG used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+109
+110        /* Transform response using the lambda obtained from Box-Cox */
+111        DATA TeenTransformed;
+112        	set teen;
+113        	TransformedBirthRate=BirthRate**0.75;
+114        RUN;
+
+NOTE: There were 77 observations read from the data set WORK.TEEN.
+NOTE: The data set WORK.TEENTRANSFORMED has 77 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+115
+116        /*
+117         * Look at R2 and residual vs quantile plot to asses if transformation
+118         * is benefitial
+119         */
+120        PROC REG data=TeenTransformed;
+121        	model TransformedBirthRate = Unemployment;
+122        RUN;
+123
+124        /* 2(e) */
+125        /* Confidence intervals -- 95% default */
+126        PROC REG data=teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127        	model BirthRate = Unemployment/clb; /* Confidence interval for the slope */
+128        RUN;
+129
+130        /* 2(g) */
+131        /* Perform ANOVA on the model of 2(a) to verify model's effectiveness */
+132        PROC ANOVA data=teen;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133        	class Unemployment;
+134        	model BirthRate = Unemployment;
+135        RUN;
+136
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

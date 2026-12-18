@@ -1,0 +1,122 @@
+                                                  Frequency of Country             18:26 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              country    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              France            6       10.00             6        10.00
+                              Italy            13       21.67            19        31.67
+                              Other            12       20.00            31        51.67
+                              Spain             4        6.67            35        58.33
+                              US               25       41.67            60       100.00
+
+                                         Descriptive analysis of Prices of Wine                                        2
+                                                                                   18:26 Friday, December 18, 2026
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : price
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           55      47.4000000      47.4648408       9.0000000     240.0000000
+                           ------------------------------------------------------------------
+
+
+                                   Descriptive analysis of Prices of Wine per Variety                                  3
+                                                                                   18:26 Friday, December 18, 2026
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : price
+
+                                               N
+ variety                                     Obs     N            Mean         Std Dev         Minimum         Maximum
+ ---------------------------------------------------------------------------------------------------------------------
+ Barbera                                       1     0               .               .               .               .
+
+ Bordeaux-style Red Blend                      3     1      75.0000000               .      75.0000000      75.0000000
+
+ Bordeaux-style White Blend                    1     0               .               .               .               .
+
+ Cabernet Sauvignon                            6     6      74.5000000      80.4456338      22.0000000     235.0000000
+
+ Chardonnay                                    1     1      12.0000000               .      12.0000000      12.0000000
+
+ Corvina, Rondinella, Molinara                 2     2      14.0000000       2.8284271      12.0000000      16.0000000
+
+ Malbec                                        5     5      51.4000000      51.1839819      17.0000000     140.0000000
+
+ Marsanne                                      1     1      18.0000000               .      18.0000000      18.0000000
+
+ Merlot                                        3     3      28.0000000       2.6457513      25.0000000      30.0000000
+
+ Merlot-Cabernet                               1     1      15.0000000               .      15.0000000      15.0000000
+
+ Merlot-Cabernet Sauvignon                     1     1       9.0000000               .       9.0000000       9.0000000
+
+ Nebbiolo                                      2     2     142.5000000     137.8858223      45.0000000     240.0000000
+
+ Negroamaro                                    1     1      15.0000000               .      15.0000000      15.0000000
+
+ Petit Verdot                                  1     1      40.0000000               .      40.0000000      40.0000000
+
+ Petite Sirah                                  1     1      10.0000000               .      10.0000000      10.0000000
+
+ Pinot Blanc                                   1     0               .               .               .               .
+
+ Pinot Grigio                                  1     1      12.0000000               .      12.0000000      12.0000000
+
+ Pinot Gris                                    1     1      20.0000000               .      20.0000000      20.0000000
+
+ Pinot Noir                                    5     5      35.0000000      11.8110118      25.0000000      55.0000000
+
+ Port                                          1     1     125.0000000               .     125.0000000     125.0000000
+
+ Red Blend                                    11    11      51.0000000      32.1434286      18.0000000     140.0000000
+
+ Rosé                                          1     1      20.0000000               .      20.0000000      20.0000000
+
+ Shiraz                                        1     1      25.0000000               .      25.0000000      25.0000000
+
+ Syrah                                         3     3      47.0000000      10.8166538      35.0000000      56.0000000
+
+ Tempranillo                                   1     1      35.0000000               .      35.0000000      35.0000000
+
+ Tempranillo Blend                             2     2      78.0000000      31.1126984      56.0000000     100.0000000
+
+ White Blend                                   1     1      10.0000000               .      10.0000000      10.0000000
+
+ Zinfandel                                     1     1      32.0000000               .      32.0000000      32.0000000
+ ---------------------------------------------------------------------------------------------------------------------
+
+
+                                         Relationship between Rating and Price     18:26 Friday, December 18, 2026     4
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  points   price
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     points          60    89.16667     3.27893        5350    81.00000    96.00000
+                     price           55    47.40000    47.46484        2607     9.00000   240.00000
+
+
+                                           Pearson Correlation Coefficients
+                                              Prob > |r| under H0: Rho=0
+                                                 Number of Observations
+
+                                                         points         price
+
+                                           points       1.00000       0.63552
+                                                                       <.0001
+                                                             60            55
+
+                                           price        0.63552       1.00000
+                                                         <.0001
+                                                             55            55

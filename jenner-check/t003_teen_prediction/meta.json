@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_teen_prediction",
+  "source_file": "STA3064/Fernandez_ECaseStudy.sas",
+  "source_blob_sha": "cb1ed15a15f52c1b9096dbc6dc78a7a1232f7edd",
+  "source_commit": "61e12f818586b7ac8bbba78ad819c84602c1df92",
+  "notes": "Fernandez_ECaseStudy.sas parts 2(h) to 2(m): Teen.csv (77 rows) inlined as datalines in place of PROC IMPORT; steps unchanged"
+}
